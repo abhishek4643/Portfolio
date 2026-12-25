@@ -3,10 +3,10 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
 const titles = [
+  "Software Engineer",
   "AI & Computer Vision Engineer",
-  "Python Developer",
-  "Machine Learning Specialist",
-  "Deep Learning Enthusiast"
+  "Full-Stack Developer",
+  "Deep Learning & ML Specialist"
 ];
 
 export function TypewriterEffect() {

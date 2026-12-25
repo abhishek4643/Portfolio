@@ -41,7 +41,7 @@ export default function Contact() {
             </h2>
           </motion.div>
           <motion.p variants={fadeUp} className="text-white/50 text-base md:text-lg max-w-md leading-relaxed font-light mt-4">
-            I&apos;m currently looking for new opportunities. Whether you have a project idea, need a developer, or just want to say hi, my inbox is always open.
+            Always open to interesting engineering conversations, collaborations, and ideas. Whether you have a project in mind or just want to say hi, my inbox is open.
           </motion.p>
         </div>
 

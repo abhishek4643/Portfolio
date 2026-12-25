@@ -15,25 +15,30 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Perumalla Abhishek | AI Developer & Computer Vision Engineer",
+  title: "Perumalla Abhishek | Software Engineer & AI Developer",
   description:
-    "Computer Science graduate building AI-powered apps with PyTorch, OpenCV, and Flask — from medical image analysis to real-time emotion detection. Based in Hyderabad, India.",
+    "Software Engineer at CSI Global working with HSBC in Hyderabad. Building reliable banking software alongside AI, Computer Vision, and full-stack applications with PyTorch, OpenCV, Flask, React, and React Native.",
   keywords: [
     "Perumalla Abhishek",
+    "Software Engineer",
+    "CSI Global",
+    "HSBC",
     "AI Developer",
     "Computer Vision Engineer",
     "PyTorch",
     "OpenCV",
     "Flask",
+    "React",
+    "React Native",
     "Python Developer",
     "Machine Learning",
     "Hyderabad",
   ],
   authors: [{ name: "Perumalla Abhishek" }],
   openGraph: {
-    title: "Perumalla Abhishek | AI Developer",
+    title: "Perumalla Abhishek | Software Engineer & AI Developer",
     description:
-      "Building AI-powered apps — from medical image analysis to real-time emotion detection.",
+      "Software Engineer at CSI Global (HSBC) in Hyderabad — building reliable software, AI, and Computer Vision applications.",
     type: "website",
   },
 };
