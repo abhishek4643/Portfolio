@@ -70,10 +70,10 @@ export default function Hero() {
               </svg>
             </a>
             <a
-              href="/Abhishek-Perumalla-Resume.pdf" download
+              href="#about"
               className="text-sm text-white/70 hover:text-[#00FF87] transition-colors"
             >
-              Download Résumé
+              About Me
             </a>
           </motion.div>
 
