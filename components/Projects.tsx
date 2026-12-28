@@ -1,11 +1,28 @@
 "use client";
 import { motion } from "framer-motion";
+import type { ReactNode } from "react";
 import { ExternalLink } from "lucide-react";
 import { GitHubIcon } from "./icons";
 import { fadeUp, stagger } from "@/lib/animations";
 import { TiltCard } from "./TiltCard";
 
-const projects = [
+type Project = { title: string; tag: string; tagColor: string; date: string; gradient: string; description: ReactNode; tech: string[]; github: string; link: string; architecture?: string };
+
+const projects: Project[] = [
+  {
+    title: "QUEN-AI — Autonomous Code Generation Engine",
+    tag: "GenAI · Fine-Tuning",
+    tagColor: "#00FF87",
+    date: "Nov 2025",
+    gradient: "linear-gradient(135deg,#00FF87,#00FF87)",
+    description: <>
+      Fine-tuned Qwen2.5-Coder-3B-Instruct with LoRA on MBPP, reducing training loss from 2.46 to 0.27. Built a generate, execute and repair pipeline using Python and FastAPI. On the reported project evaluation, passed <strong className="text-white font-medium">43/43 MBPP problems and 10/10 domain tests</strong>.
+    </>,
+    tech: ["Python", "PyTorch", "Transformers", "LoRA / PEFT", "FastAPI"],
+    github: "https://github.com/abhishek4643/QUEN-AI",
+    architecture: "https://github.com/abhishek4643/QUEN-AI/blob/main/docs/architecture.svg",
+    link: "#",
+  },
   {
     title: "Purva Laksana — AI Healthcare Companion",
     tag: "AI · Healthcare",
@@ -14,11 +31,26 @@ const projects = [
     gradient: "linear-gradient(135deg,#00FF87,#00FF87)",
     description: (
       <>
-        Developed a healthcare AI application using <strong className="text-white font-medium">PyTorch</strong> and OpenCV to analyze <strong className="text-white font-medium">medical images</strong>, <strong className="text-white font-medium">track heart rate</strong> from camera feeds, and identify <strong className="text-white font-medium">disease risk</strong> indicators. Added a multilingual <strong className="text-white font-medium">NLP chatbot</strong> to allow patients to ask health-related questions in their native language. Hosted on <strong className="text-white font-medium">Streamlit Cloud</strong> for live health updates. <strong className="text-white font-medium">Shortlisted</strong> at Vyoma National Hackathon (BVRIT, 200+ teams).
+        Built a <strong className="text-white font-medium">preliminary health-screening application</strong> for resource-limited settings with vision models for bone fractures, brain tumours, lung cancer, eye and skin conditions. Added PDF reports and multilingual assistance. Shortlisted at Vyoma Hackathon 2025. Not a substitute for professional diagnosis.
       </>
     ),
-    tech: ["Python", "PyTorch", "OpenCV", "Streamlit", "NLP"],
-    github: "https://github.com/abhishek4643",
+    tech: ["Python", "PyTorch", "YOLO", "OpenCV", "Streamlit", "Gemini API", "Supabase"],
+    github: "https://github.com/abhishek4643/PurvaLaksana",
+    architecture: "https://github.com/abhishek4643/PurvaLaksana/blob/main/docs/architecture.svg",
+    link: "https://purvalaksana.streamlit.app",
+  },
+  {
+    title: "PragnaMarga — AI Career Navigator & Skill Gap Platform",
+    tag: "Mobile · In Progress",
+    tagColor: "#00FF87",
+    date: "In Progress",
+    gradient: "linear-gradient(135deg,#00FF87,#00FF87)",
+    description: <>
+      Developing a cross-platform app that helps students explore roles matching their skills. Built profile intake, skill-based role filtering, search, saved roles and dark mode. Further roadmap and skill-gap capabilities are in development.
+    </>,
+    tech: ["React Native", "Expo 54", "TypeScript", "React Navigation"],
+    github: "https://github.com/abhishek4643/PragnaMarga",
+    architecture: "https://github.com/abhishek4643/PragnaMarga/blob/main/docs/architecture.svg",
     link: "#",
   },
   {
@@ -33,18 +65,18 @@ const projects = [
       </>
     ),
     tech: ["Python", "Flask", "OpenCV", "CNN", "Deep Learning"],
-    github: "https://github.com/abhishek4643",
+    github: "",
     link: "#",
   },
   {
     title: "Veypass — Cloud-Native Bus Ticketing Platform",
     tag: "Full-Stack · ML",
     tagColor: "#00FF87",
-    date: "Aug 2025",
+    date: "Aug 2026",
     gradient: "linear-gradient(135deg,#00FF87,#00FF87)",
     description: (
       <>
-        Built a <strong className="text-white font-medium">cloud-native bus ticketing</strong> system with <strong className="text-white font-medium">React</strong> frontend and <strong className="text-white font-medium">FastAPI</strong> backend. Integrated a <strong className="text-white font-medium">Scikit-Learn ML model</strong> for dynamic pricing based on demand, distance, and seat occupancy. Implemented <strong className="text-white font-medium">JWT-encrypted QR code</strong> tickets for offline conductor verification. Features an interactive <strong className="text-white font-medium">3D seat selection</strong> UI with Framer Motion animations. Deployed on <strong className="text-white font-medium">Vercel + Render</strong> with Supabase PostgreSQL.
+        Built a <strong className="text-white font-medium">cloud-native bus ticketing</strong> system with <strong className="text-white font-medium">React</strong> frontend and <strong className="text-white font-medium">FastAPI</strong> backend. Integrated a <strong className="text-white font-medium">Scikit-Learn ML model</strong> for dynamic pricing based on demand, distance, and seat occupancy. Implemented <strong className="text-white font-medium">JWT-signed QR code</strong> tickets for offline conductor verification. Features an interactive <strong className="text-white font-medium">3D seat selection</strong> UI with Framer Motion animations. Deployed on <strong className="text-white font-medium">Vercel + Render</strong> with Supabase PostgreSQL.
       </>
     ),
     tech: ["React", "FastAPI", "Scikit-Learn", "PostgreSQL", "JWT", "Tailwind CSS"],
@@ -70,11 +102,11 @@ const projects = [
     title: "Vindela — Fine Dining Reservation System",
     tag: "Full-Stack · MERN",
     tagColor: "#00FF87",
-    date: "Aug 2025",
+    date: "2026",
     gradient: "linear-gradient(135deg,#00FF87,#00FF87)",
     description: (
       <>
-        Built a full-stack <strong className="text-white font-medium">Restaurant Reservation Management System</strong> with <strong className="text-white font-medium">React</strong>, Node.js, Express, and <strong className="text-white font-medium">MongoDB</strong>. Features customer-facing table reservations with <strong className="text-white font-medium">real-time availability</strong> checking and an admin command center. Implements <strong className="text-white font-medium">JWT-based role access control</strong> (Customer vs Admin), fixed time-slot booking with conflict prevention, and automated capacity filtering. Seeded database with default admin credentials.
+        Built a full-stack <strong className="text-white font-medium">Restaurant Reservation Management System</strong> with <strong className="text-white font-medium">React</strong>, Node.js, Express, and <strong className="text-white font-medium">MongoDB</strong>. Features customer-facing table reservations with <strong className="text-white font-medium">real-time availability</strong> checking and an admin command center. Implements <strong className="text-white font-medium">JWT-based role access control</strong> (Customer vs Admin), fixed time-slot booking with conflict prevention, and automated capacity filtering.
       </>
     ),
     tech: ["React", "Node.js", "Express", "MongoDB", "JWT"],
@@ -85,11 +117,11 @@ const projects = [
     title: "DataPure — Intelligent Data Deduplication",
     tag: "Cloud · Full-Stack",
     tagColor: "#00FF87",
-    date: "Aug 2025",
+    date: "Aug 2026",
     gradient: "linear-gradient(135deg,#00FF87,#00FF87)",
     description: (
       <>
-        Built a full-stack cloud application with a <strong className="text-white font-medium">two-layer validation pipeline</strong> — <strong className="text-white font-medium">SHA-256</strong> exact hashing followed by <strong className="text-white font-medium">RapidFuzz</strong> semantic similarity — to detect and prevent duplicate data before it reaches the database. Features a <strong className="text-white font-medium">React + Vite</strong> frontend with real-time analytics dashboard, live search command palette, and a manual flagged-entry review workflow. Backend powered by <strong className="text-white font-medium">FastAPI</strong> with <strong className="text-white font-medium">Supabase PostgreSQL</strong>. Built for the <strong className="text-white font-medium">CodeAlpha Cloud Computing Internship</strong>.
+        Built a full-stack cloud application with a <strong className="text-white font-medium">two-layer validation pipeline</strong> — <strong className="text-white font-medium">SHA-256</strong> exact hashing followed by <strong className="text-white font-medium">RapidFuzz</strong> fuzzy string similarity — to detect and prevent duplicate data before it reaches the database. Features a <strong className="text-white font-medium">React + Vite</strong> frontend with real-time analytics dashboard, live search command palette, and a manual flagged-entry review workflow. Backend powered by <strong className="text-white font-medium">FastAPI</strong> with <strong className="text-white font-medium">Supabase PostgreSQL</strong>. Built for the <strong className="text-white font-medium">CodeAlpha Cloud Computing Internship</strong>.
       </>
     ),
     tech: ["React", "FastAPI", "Supabase", "RapidFuzz", "SHA-256", "Framer Motion"],
@@ -107,7 +139,7 @@ const projects = [
         Developed a <strong className="text-white font-medium">cloud security monitoring</strong> platform focused on protecting cloud infrastructure from threats and vulnerabilities. Built with a structured <strong className="text-white font-medium">code architecture</strong> and integrated <strong className="text-white font-medium">database layer</strong> for persistent threat logging. Designed to detect, alert, and respond to security incidents across <strong className="text-white font-medium">cloud environments</strong> with automated scanning and compliance checks.
       </>
     ),
-    tech: ["Python", "Cloud Security", "Database", "Threat Detection"],
+    tech: ["Java", "Cloud Security", "Database", "Threat Detection"],
     github: "https://github.com/abhishek4643/CloudShield",
     link: "#",
   },
@@ -152,8 +184,8 @@ export default function Projects() {
                   
                   <div className="flex flex-col h-full relative z-10">
                     {/* Top Row: Tag, Date & Links */}
-                    <div className="flex items-center justify-between mb-5">
-                      <div className="flex items-center gap-3">
+                    <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
+                      <div className="flex flex-wrap items-center gap-3">
                         <span
                           className="text-[11px] px-2.5 py-1 rounded-md font-semibold border uppercase tracking-wider"
                           style={{
@@ -164,17 +196,18 @@ export default function Projects() {
                         >
                           {project.tag}
                         </span>
-                        <span className="text-[11px] font-bold text-white/25 uppercase tracking-widest">
+                        <span className="text-[11px] font-bold text-white/55 uppercase tracking-widest">
                           {project.date}
                         </span>
                       </div>
-                      <div className="flex gap-3">
-                        <a href={project.github} target="_blank" rel="noopener noreferrer" className="text-white/25 hover:text-[#00FF87] transition-colors">
-                          <GitHubIcon size={16} />
-                        </a>
+                      <div className="flex flex-wrap gap-3">
+                        {project.github && <a href={project.github} target="_blank" rel="noopener noreferrer" aria-label={`GitHub repository: ${project.title}`} className="inline-flex items-center gap-1.5 text-xs text-white/65 hover:text-[#00FF87] transition-colors">
+                          <GitHubIcon size={16} /> Code
+                        </a>}
+                        {project.architecture && <a href={project.architecture} target="_blank" rel="noopener noreferrer" aria-label={`Architecture design: ${project.title}`} className="inline-flex items-center gap-1.5 text-xs text-white/65 hover:text-[#00FF87] transition-colors"><ExternalLink size={15} /> Design</a>}
                         {project.link !== "#" && (
-                          <a href={project.link} target="_blank" rel="noopener noreferrer" className="text-white/25 hover:text-[#00FF87] transition-colors">
-                            <ExternalLink size={16} />
+                          <a href={project.link} target="_blank" rel="noopener noreferrer" aria-label={`Live demo: ${project.title}`} className="inline-flex items-center gap-1.5 text-xs text-white/65 hover:text-[#00FF87] transition-colors">
+                            <ExternalLink size={16} /> Demo
                           </a>
                         )}
                       </div>
@@ -193,7 +226,7 @@ export default function Projects() {
                     {/* Tech Stack */}
                     <div className="flex flex-wrap gap-1.5 mt-auto">
                       {project.tech.map((t) => (
-                        <span key={t} className="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-white/[0.04] border border-white/[0.08] text-white/40">
+                        <span key={t} className="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-white/[0.04] border border-white/[0.08] text-white/65">
                           {t}
                         </span>
                       ))}

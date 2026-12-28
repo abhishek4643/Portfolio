@@ -7,27 +7,27 @@ import { TiltCard } from "./TiltCard";
 const skillCategories = [
   {
     title: "AI & Machine Learning",
-    skills: ["PyTorch", "TensorFlow", "Scikit-Learn", "LLMs", "NLP", "Deep Learning", "RapidFuzz"],
+    skills: ["PyTorch", "TensorFlow", "Scikit-Learn", "Deep Learning", "Model Evaluation"],
   },
   {
     title: "Computer Vision",
-    skills: ["OpenCV", "YOLOv9", "Image Classification", "Object Detection", "Medical Imaging", "Roboflow"],
+    skills: ["OpenCV", "YOLO", "Object Detection", "Image Classification", "BoT-SORT", "ByteTrack"],
   },
   {
-    title: "Full-Stack Web",
-    skills: ["React", "Node.js", "Express", "FastAPI", "Spring Boot", "Tailwind CSS", "Framer Motion"],
+    title: "LLMs & Generative AI",
+    skills: ["Qwen", "Gemini API", "LoRA / PEFT", "Hugging Face Transformers", "NLP", "AI Agents"],
   },
   {
-    title: "Databases & Cache",
-    skills: ["PostgreSQL", "MongoDB", "Supabase", "Redis", "Vector Databases", "DBMS"],
+    title: "Backend & Databases",
+    skills: ["FastAPI", "REST APIs", "PostgreSQL", "Supabase", "SQL", "Docker", "Linux"],
   },
   {
-    title: "Cloud & DevOps",
-    skills: ["Docker", "Vercel", "Render", "Streamlit Cloud", "Git / GitHub", "REST APIs"],
+    title: "Frontend & Tools",
+    skills: ["React", "React Native", "Streamlit", "HTML5", "CSS3", "Git / GitHub", "Google Colab"],
   },
   {
-    title: "Cybersecurity & Core",
-    skills: ["Nmap", "JWT", "SHA-256", "Bash Scripting", "Python", "Java", "Data Structures"],
+    title: "Languages",
+    skills: ["Python", "SQL", "JavaScript", "TypeScript", "Bash", "Java (Basics)"],
   },
 ];
 

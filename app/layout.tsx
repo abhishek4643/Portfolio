@@ -15,14 +15,17 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Perumalla Abhishek | Software Engineer & AI Developer",
+  title: "Abhishek Perumalla | Software Engineer · AI/ML & Computer Vision",
   description:
-    "Software Engineer at CSI Global working with HSBC in Hyderabad. Building reliable banking software alongside AI, Computer Vision, and full-stack applications with PyTorch, OpenCV, Flask, React, and React Native.",
+    "Software Engineer at CSI Global in Hyderabad. Explore applied AI, computer vision, LLM fine-tuning, and Python backend projects including QUEN-AI and Purva Laksana.",
   keywords: [
+    "Abhishek Perumalla",
     "Perumalla Abhishek",
+    "Generative AI",
+    "LLM Fine-Tuning",
+    "FastAPI",
     "Software Engineer",
     "CSI Global",
-    "HSBC",
     "AI Developer",
     "Computer Vision Engineer",
     "PyTorch",
@@ -34,13 +37,19 @@ export const metadata: Metadata = {
     "Machine Learning",
     "Hyderabad",
   ],
-  authors: [{ name: "Perumalla Abhishek" }],
+  authors: [{ name: "Abhishek Perumalla" }],
+  metadataBase: new URL('https://portfolio-three-omega-ahkmg9l6l4.vercel.app'),
+  alternates: { canonical: '/' },
   openGraph: {
-    title: "Perumalla Abhishek | Software Engineer & AI Developer",
+    title: "Abhishek Perumalla | Software Engineer · AI/ML & Computer Vision",
     description:
-      "Software Engineer at CSI Global (HSBC) in Hyderabad — building reliable software, AI, and Computer Vision applications.",
+      "Applied AI, computer vision, LLM fine-tuning and backend engineering projects by Abhishek Perumalla.",
     type: "website",
+    url: '/',
+    siteName: 'Abhishek Perumalla | Portfolio',
+    images: [{ url: '/social-preview.png', width: 1200, height: 630, alt: 'Abhishek Perumalla — Software Engineer, Applied AI and Computer Vision' }],
   },
+  twitter: { card: "summary_large_image", images: ["/social-preview.png"] },
 };
 
 export default function RootLayout({

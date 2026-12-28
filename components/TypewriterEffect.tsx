@@ -4,9 +4,9 @@ import { motion, AnimatePresence } from "framer-motion";
 
 const titles = [
   "Software Engineer",
-  "AI & Computer Vision Engineer",
-  "Full-Stack Developer",
-  "Deep Learning & ML Specialist"
+  "Applied AI & Computer Vision",
+  "Python Backend Developer",
+  "LLM Fine-Tuning"
 ];
 
 export function TypewriterEffect() {

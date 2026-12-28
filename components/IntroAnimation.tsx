@@ -117,7 +117,8 @@ export default function IntroAnimation() {
       {isVisible && (
         <motion.div
           key="intro-overlay"
-          className="fixed inset-0 z-[10000] flex items-center justify-center overflow-hidden bg-black"
+          aria-hidden="true"
+          className="fixed inset-0 z-[10000] flex items-center justify-center overflow-hidden bg-black pointer-events-none motion-reduce:hidden"
           initial={{ opacity: 1 }}
           animate={{ opacity: [1, 1, 0] }}
           transition={{ duration: 3.5, times: [0, 3.0 / 3.5, 1], ease: "easeInOut" }}
@@ -143,7 +144,7 @@ export default function IntroAnimation() {
             animate={{ x: glitchData.shakeX, y: glitchData.shakeY }}
             transition={{ duration: 3.5, times: glitchData.shakeTimes, ease: "linear" }}
           >
-            <motion.h1
+            <motion.div
               className="text-sm md:text-base lg:text-lg font-light uppercase tracking-[0.4em] whitespace-nowrap flex items-center"
               style={{ fontFamily: "var(--font-heading)" }}
               animate={{ textShadow: glitchData.textShadows }}
@@ -170,7 +171,7 @@ export default function IntroAnimation() {
                 animate={{ opacity: [1, 1, 0, 0] }}
                 transition={{ duration: 0.8, repeat: Infinity, ease: "linear", times: [0, 0.49, 0.5, 1] }}
               />
-            </motion.h1>
+            </motion.div>
           </motion.div>
         </motion.div>
       )}

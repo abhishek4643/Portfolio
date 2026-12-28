@@ -84,7 +84,7 @@ export default function Navbar() {
         <div className="px-6 h-14 flex items-center justify-center gap-12">
 
           {/* Desktop links */}
-          <div className="hidden md:flex items-center gap-8">
+          <div className="hidden lg:flex items-center gap-4 xl:gap-8">
             {navLinks.map((link) => {
               const isActive = active === link.href.replace("#", "");
               return (
@@ -109,9 +109,10 @@ export default function Navbar() {
 
           {/* Mobile hamburger */}
           <button
-            className="md:hidden text-white/70 hover:text-white transition-colors"
+            className="lg:hidden text-white/70 hover:text-white transition-colors"
             onClick={() => setMenuOpen(!menuOpen)}
-            aria-label="Toggle menu"
+            aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={menuOpen}
           >
             {menuOpen ? <X size={22} /> : <Menu size={22} />}
           </button>
@@ -125,7 +126,7 @@ export default function Navbar() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
               transition={{ duration: 0.22 }}
-              className="md:hidden border-t border-white/[0.06] px-6 pb-5 pt-3 flex flex-col gap-1"
+              className="lg:hidden border-t border-white/[0.06] px-6 pb-5 pt-3 flex flex-col gap-1"
               style={{ background: "rgba(11,11,15,0.95)" }}
             >
               {navLinks.map((link) => (
