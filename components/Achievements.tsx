@@ -110,15 +110,6 @@ const achievements = [
       },
     ],
   },
-  {
-    number: "07",
-    title: "Certificate of Acknowledgement — Bharatiya Antariksh Hackathon",
-    org: "ISRO / Hack2skill",
-    desc: "Recognized for a computer vision proposal on automated satellite data interpretation.",
-    date: "Jan 2025",
-    accent: "#00FF87",
-    images: [{ src: "/Hack2skill-Certificate.png", alt: "Bharatiya Antariksh Hackathon acknowledgement" }],
-  },
 ];
 
 export default function Achievements() {
