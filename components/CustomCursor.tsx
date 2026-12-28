@@ -81,7 +81,7 @@ export default function CustomCursor() {
   if (!isVisible) return null;
 
   return (
-    <div className="fixed inset-0 pointer-events-none z-[9999] hidden md:block">
+    <div className="fixed inset-0 pointer-events-none z-[9999] hidden md:block motion-reduce:hidden">
       <motion.div
         className="absolute rounded-full border border-[#00FF87]"
         style={{

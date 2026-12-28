@@ -21,11 +21,11 @@ const experiences: ExperienceItem[] = [
     company: "CSI GLOBAL LTD",
     employmentType: "Full-time",
     period: "Dec 2026 – Present",
-    duration: "1 mo",
+    duration: "",
     location: "Hyderabad, Telangana, India",
     workMode: "Hybrid",
     description:
-      "Software Engineer at CSI Global, working with HSBC in Hyderabad. Building reliable software that keeps banking running smoothly.",
+      "Assigned to a client engagement with a leading global bank.",
     skills: [],
     current: true,
   },
@@ -39,7 +39,7 @@ const experiences: ExperienceItem[] = [
     workMode: "On-site",
     description:
       "Developed the EBC website end-to-end, implementing frontend, backend, admin panel, and community engagement features.",
-    skills: ["Python", "React Native"],
+    skills: ["Frontend", "Backend", "Admin UI"],
   },
 ];
 
@@ -108,7 +108,7 @@ export default function Experience() {
                     )}
                   </div>
                   <span className="font-mono text-xs text-[#00FF87]/90 tracking-wide">
-                    {exp.period} &middot; {exp.duration}
+                    {exp.period}{exp.duration ? ` · ${exp.duration}` : ''}
                   </span>
                 </div>
 

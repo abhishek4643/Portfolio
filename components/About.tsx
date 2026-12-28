@@ -17,18 +17,18 @@ export default function About() {
         </motion.div>
 
         <div className="grid lg:grid-cols-2 gap-12">
-          <motion.div variants={slideLeft} className="flex flex-col gap-6 text-white/60 text-sm md:text-base leading-relaxed text-justify">
+          <motion.div variants={slideLeft} className="flex flex-col gap-6 text-white/60 text-sm md:text-base leading-relaxed text-left">
             <p>
-              I&apos;m a <strong className="text-white font-medium">Software Engineer at CSI Global</strong>, working with <strong className="text-white font-medium">HSBC</strong> in Hyderabad to build reliable software that keeps banking running smoothly.
+              I&apos;m a <strong className="text-white font-medium">Software Engineer at CSI Global</strong>, on a client engagement with a leading global bank in Hyderabad. I graduated in Computer Science and Engineering in 2026.
             </p>
             <p>
               Previously, I worked as an <strong className="text-white font-medium">SDE Intern at Ekthaa</strong>, developing the EBC website end-to-end across frontend, backend, admin panel, and community engagement features.
             </p>
             <p>
-              My core focus spans <strong className="text-white font-medium">AI, Computer Vision, and full-stack development</strong> — from healthcare platforms with medical image analysis to real-time emotion detection and cloud-native web apps.
+              My core focus is <strong className="text-white font-medium">applied AI, computer vision, and Python backend engineering</strong>. I have fine-tuned code-generation models, built vision-based preliminary health-screening tools, and developed full-stack applications.
             </p>
             <p>
-              Beyond work, I&apos;ve secured <strong className="text-white font-medium">3+ national hackathon wins</strong> (with recognition from ISRO and Microsoft), ranked in the <strong className="text-white font-medium">97.03 percentile</strong> in Young Turks 2025, and published research in <strong className="text-white font-medium">IJERST</strong> on cloud security and adaptive encryption.
+              I led a four-member team to a <strong className="text-white font-medium">runner-up finish at MakeX 2026</strong>, won Path Master at ACUMEN, placed in the <strong className="text-white font-medium">97.03 percentile</strong> in Young Turks 2025, and published research in <strong className="text-white font-medium">IJERST</strong> on cloud security and adaptive encryption.
             </p>
           </motion.div>
 
@@ -39,7 +39,7 @@ export default function About() {
                 <p className="text-white font-medium">Guru Nanak Institutions Technical Campus</p>
                 <p>Bachelor of Technology in Computer Science &amp; Engineering</p>
                 <p className="text-[#00FF87] mt-1 font-semibold">CGPA: 7.72</p>
-                <p>Sep 2026</p>
+                <p>2022 – 2026</p>
               </div>
             </div>
 
@@ -47,7 +47,7 @@ export default function About() {
               <h3 className="text-xl font-bold mb-4 text-white tracking-wider">Currently</h3>
               <div className="flex flex-col gap-1.5 text-sm md:text-base leading-relaxed text-white/60">
                 <p className="text-white font-medium">Software Engineer &middot; CSI GLOBAL LTD</p>
-                <p>Working with HSBC &middot; Hyderabad (Hybrid)</p>
+                <p>Global banking client engagement &middot; Hyderabad</p>
                 <p className="text-[#00FF87] font-mono text-xs mt-1">Dec 2026 &ndash; Present</p>
               </div>
             </div>

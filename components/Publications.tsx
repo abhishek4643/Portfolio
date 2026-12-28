@@ -6,10 +6,10 @@ const publications = [
   {
     title: "Securing Cloud Systems with Smart Authentication and Adaptive Encryption",
     type: "Research Paper",
-    journal: "IJERST",
-    year: "2026",
+    journal: "International Journal of Engineering Research, Science and Technology (IJERST) · ISSN 2319-5991",
+    year: "Feb 2026",
     link: "https://www.linkedin.com/in/perumalla-abhishek-a1ab57251/overlay/Certifications/818973327/treasury/?profileId=ACoAAD5I3fYBp7Kdjis344OIeOn-9kW_qhDAftU",
-    description: "Research on intelligent cloud security using adaptive cryptography and a hybrid CNN–Transformer model for real-time attack prediction.",
+    description: "Proposed a hybrid CNN–Transformer architecture with adaptive AES-256/RSA encryption, reporting a 97.4% F1-score.",
     color: "#00FF87",
   }
 ];
@@ -40,7 +40,7 @@ export default function Publications() {
               <h3 className="text-xl md:text-[1.4rem] font-mono font-semibold text-[#e6edf3] mb-4 leading-snug">
                 {pub.title}
               </h3>
-              
+
               <div className="flex flex-wrap items-center gap-4 mb-6">
                 <span className="px-4 py-1 rounded-full border border-white/50 text-[#00FF87] font-mono text-[13px] tracking-wide">
                   {pub.type}
@@ -55,8 +55,8 @@ export default function Publications() {
                   <span className="text-[#00FF87]">Journal:</span> <span className="text-white/70 ml-2">{pub.journal}</span>
                 </div>
                 <div>
-                  <span className="text-[#00FF87]">Status:</span> 
-                  <a 
+                  <span className="text-[#00FF87]">Evidence:</span>
+                  <a
                     href={pub.link}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -66,7 +66,7 @@ export default function Publications() {
                   </a>
                 </div>
               </div>
-              
+
               <p className="text-white/50 font-mono text-[13px] md:text-[13.5px] leading-relaxed max-w-3xl tracking-wide">
                 {pub.description}
               </p>

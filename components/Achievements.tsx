@@ -30,7 +30,7 @@ const achievements = [
   },
   {
     number: "02",
-    title: "2nd Prize — Obstacle Smash",
+    title: "2nd Prize — Obstacle Smash & Robo Race",
     org: "ACUMEN Tech Fest 2026 · Vasavi College of Engineering",
     desc: "Developed obstacle detection and navigation system for autonomous robotics competition.",
     date: "Apr 2026",
@@ -50,8 +50,8 @@ const achievements = [
     number: "03",
     title: "MakeX Hackathon — AEON",
     org: "Mahindra University · MakeX Hackathon",
-    desc: "Achieved 2nd Place after five progressive rounds that tested adaptability, speed, and technical execution. Built momentum through iterative improvements under pressure and secured the runner-up position.",
-    date: "2026",
+    desc: "Led a four-member team to 2nd place among 50+ teams. Built an edge vision system on Raspberry Pi 4 with ONNX inference, reporting 12.4 FPS for PPE, fire and obstacle hazard detection.",
+    date: "May 2026",
     accent: "#00FF87",
     images: [
       {
@@ -84,7 +84,7 @@ const achievements = [
   },
   {
     number: "05",
-    title: "Vyoma Hackathon — TechSurge2k25",
+    title: "Shortlisted — Vyoma Hackathon (TechSurge2k25)",
     org: "B.V. Raju Institute of Technology · Health & Well-Being Domain",
     desc: "Built Purva Laksana, an AI healthcare companion with medical image analysis and multilingual chatbot support.",
     date: "Jul 2025",
@@ -109,6 +109,15 @@ const achievements = [
         alt: "MGIT national hackathon certificate",
       },
     ],
+  },
+  {
+    number: "07",
+    title: "Certificate of Acknowledgement — Bharatiya Antariksh Hackathon",
+    org: "ISRO / Hack2skill",
+    desc: "Recognized for a computer vision proposal on automated satellite data interpretation.",
+    date: "Jan 2025",
+    accent: "#00FF87",
+    images: [{ src: "/Hack2skill-Certificate.png", alt: "Bharatiya Antariksh Hackathon acknowledgement" }],
   },
 ];
 
