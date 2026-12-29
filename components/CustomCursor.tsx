@@ -7,7 +7,7 @@ type CursorState = "default" | "hover" | "active";
 export default function CustomCursor() {
   const [cursorState, setCursorState] = useState<CursorState>("default");
   const [isVisible, setIsVisible] = useState(false);
-  const lastPos = useRef({ x: 0, y: 0 });
+  const isVisibleRef = useRef(false);
 
   const mouseX = useMotionValue(-100);
   const mouseY = useMotionValue(-100);
@@ -30,14 +30,18 @@ export default function CustomCursor() {
     const isTextTag = Boolean(
       el.closest("p, h1, h2, h3, h4, h5, h6, span, strong, b, em, i, li, blockquote, code, pre, time")
     );
-    const hasTextContent = Boolean(el.textContent && el.textContent.trim().length > 0);
-    const isNotMedia = !el.closest("svg, img, video, canvas");
-
-    if (isTextTag && hasTextContent && isNotMedia) {
+    // Avoid reading an entire ancestor subtree for non-text and media targets.
+    if (isTextTag && !el.closest("svg, img, video, canvas") && el.textContent?.trim()) {
       return "hover";
     }
 
     return "default";
+  }, []);
+
+  const updateVisibility = useCallback((visible: boolean) => {
+    if (isVisibleRef.current === visible) return;
+    isVisibleRef.current = visible;
+    setIsVisible(visible);
   }, []);
 
   const handleMouseMove = useCallback((e: MouseEvent) => {
@@ -45,13 +49,11 @@ export default function CustomCursor() {
     mouseX.set(clientX);
     mouseY.set(clientY);
 
-    lastPos.current = { x: clientX, y: clientY };
-
-    if (!isVisible) setIsVisible(true);
+    updateVisibility(true);
 
     const nextState = getTargetState(target);
     setCursorState((prev) => (prev === "active" ? "active" : nextState));
-  }, [mouseX, mouseY, isVisible, getTargetState]);
+  }, [mouseX, mouseY, updateVisibility, getTargetState]);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -67,16 +69,20 @@ export default function CustomCursor() {
     window.addEventListener("mouseover", handleMouseOver);
     window.addEventListener("mousedown", handleMouseDown);
     window.addEventListener("mouseup", handleMouseUp);
-    document.addEventListener("mouseleave", () => setIsVisible(false));
-    document.addEventListener("mouseenter", () => setIsVisible(true));
+    const handleMouseLeave = () => updateVisibility(false);
+    const handleMouseEnter = () => updateVisibility(true);
+    document.addEventListener("mouseleave", handleMouseLeave);
+    document.addEventListener("mouseenter", handleMouseEnter);
 
     return () => {
       window.removeEventListener("mousemove", handleMouseMove);
       window.removeEventListener("mouseover", handleMouseOver);
       window.removeEventListener("mousedown", handleMouseDown);
       window.removeEventListener("mouseup", handleMouseUp);
+      document.removeEventListener("mouseleave", handleMouseLeave);
+      document.removeEventListener("mouseenter", handleMouseEnter);
     };
-  }, [handleMouseMove, getTargetState]);
+  }, [handleMouseMove, getTargetState, updateVisibility]);
 
   if (!isVisible) return null;
 

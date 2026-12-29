@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
@@ -15,7 +15,7 @@ const navLinks = [
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
-  const [progress, setProgress] = useState(0);
+  const progressBar = useRef<HTMLDivElement>(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const [active, setActive] = useState("");
 
@@ -25,7 +25,10 @@ export default function Navbar() {
       const scrollTop = el.scrollTop || document.body.scrollTop;
       setScrolled(scrollTop > 80);
       const total = el.scrollHeight - el.clientHeight;
-      setProgress(total > 0 ? (scrollTop / total) * 100 : 0);
+      // Updating just the bar avoids re-rendering the entire navigation on scroll.
+      if (progressBar.current) {
+        progressBar.current.style.width = `${total > 0 ? (scrollTop / total) * 100 : 0}%`;
+      }
     };
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -58,9 +61,10 @@ export default function Navbar() {
     <>
       {/* Scroll progress bar */}
       <div
+        ref={progressBar}
         className="fixed top-0 left-0 z-[100] h-[2px]"
         style={{
-          width: `${progress}%`,
+          width: "0%",
           background: "linear-gradient(90deg, #00FF87, #00FF87)",
           transition: "width 0.08s linear",
         }}

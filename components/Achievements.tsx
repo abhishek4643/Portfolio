@@ -165,7 +165,7 @@ export default function Achievements() {
                             alt={image.alt}
                             fill
                             className="object-cover"
-                            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                            sizes="(min-width: 1200px) 162px, (min-width: 1024px) calc(16.667vw - 38.7px), (min-width: 768px) calc(25vw - 52px), (min-width: 640px) calc(50vw - 58px), calc(100vw - 104px)"
                           />
                         </button>
                       ))}
@@ -205,7 +205,7 @@ export default function Achievements() {
                 alt={selectedImage.alt}
                 fill
                 className="object-contain"
-                sizes="100vw"
+                sizes="(min-width: 928px) 896px, calc(100vw - 32px)"
               />
             </div>
           </div>
